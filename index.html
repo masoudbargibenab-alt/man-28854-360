@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MAN 28854 — Architectural 360° &amp; Facade Presentation</title>
+  <meta name="description" content="Interactive 360° architectural showcase, day/night lighting slider, facade alternatives comparison, and floor plan for Project MAN 28854." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Glass Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="7" width="14" height="21" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M17 11L29 14V28H17" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M1 7L17 3L31 11" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="8" y1="12" x2="8" y2="23" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+            <line x1="12" y1="12" x2="12" y2="23" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-code">MAN 28854</span>
+          <span class="brand-sub" data-i18n="subtitle">ارائه تعاملی ۳۶۰ درجه معماری</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Presentation modes">
+        <button class="tab-btn active" data-mode="orbit" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><path d="M12 2.5v3M12 18.5v3M4.5 16.5l1.5-1.5M18 15l1.5 1.5"/></svg>
+          <span data-i18n="tab_orbit">نمای ۳۶۰°</span>
+        </button>
+        <button class="tab-btn" data-mode="daynight" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span data-i18n="tab_daynight">روز و شب</span>
+        </button>
+        <button class="tab-btn" data-mode="alternatives" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><path d="M8 12H5m14 0h-3"/></svg>
+          <span data-i18n="tab_alternatives">مقایسه آلترناتیوها</span>
+        </button>
+        <button class="tab-btn" data-mode="floorplan" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 10h9v11M12 14h9M15 3v7"/></svg>
+          <span data-i18n="tab_floorplan">پلان طبقه</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="fa">فا</button>
+          <button class="lang-btn" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="btnFullscreen" title="Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- MODE 1: INTERACTIVE 360° ORBIT & ELEVATION -->
+      <section class="view-panel active" id="panel-orbit">
+        <div class="orbit-viewport" id="orbitViewport">
+          <div class="orbit-canvas" id="orbitCanvas">
+            <div class="orbit-media-frame" id="orbitMediaFrame">
+              <img id="orbitImgA" class="orbit-img active" src="assets/final-02.jpg" alt="MAN 28854 Final Render" draggable="false" />
+              <img id="orbitImgB" class="orbit-img" src="assets/final-02.jpg" alt="MAN 28854 Transition Render" draggable="false" />
+              <!-- Facade Detail Hotspots (shown on Corner Day/Night) -->
+              <div class="hotspots-layer" id="hotspotsLayer"></div>
+            </div>
+          </div>
+
+          <!-- Drag Hint Pill -->
+          <div class="drag-hint" id="dragHint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12H3m0 0l3-3m-3 3l3 3M17 12h4m0 0l-3-3m3 3l-3 3"/><circle cx="12" cy="12" r="2.2"/></svg>
+            <span data-i18n="drag_hint">برای چرخش ۳۶۰° به چپ و راست بکشید — اسکرول برای زوم</span>
+          </div>
+
+          <!-- Floating View Info Card -->
+          <div class="view-badge" id="viewBadge">
+            <div class="badge-top">
+              <span class="badge-pill" id="orbitAnglePill">45°</span>
+              <span class="badge-tag" id="orbitElevTag">سطح خیابان</span>
+            </div>
+            <h1 class="badge-title" id="orbitTitle">پرسپکتیو کنج اصلی — روز</h1>
+            <p class="badge-desc" id="orbitDesc">نمای نئوکلاسیک سنگ کرم با ستون‌های کلاسیک و همکف تجاری تیره</p>
+          </div>
+
+          <!-- Top-Right Quick Controls -->
+          <div class="orbit-controls-stack">
+            <div class="control-group">
+              <button class="ctrl-pill active" id="btnElevStreet" data-elev="street">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M6 20V9l6-4 6 4v11"/></svg>
+                <span data-i18n="elev_street">سطح خیابان</span>
+              </button>
+              <button class="ctrl-pill" id="btnElevAerial" data-elev="aerial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>
+                <span data-i18n="elev_aerial">دید پرنده</span>
+              </button>
+            </div>
+
+            <div class="control-group">
+              <button class="ctrl-pill" id="btnOrbitNight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                <span data-i18n="toggle_night">نمای شب</span>
+              </button>
+              <button class="ctrl-pill" id="btnAutoTour">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="auto_tour">تور خودکار</span>
+              </button>
+              <button class="ctrl-pill active" id="btnHotspots">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+                <span data-i18n="hotspots_btn">جزئیات نما</span>
+              </button>
+            </div>
+
+            <div class="zoom-bar">
+              <button class="zoom-btn" id="btnZoomIn" title="Zoom In">+</button>
+              <span class="zoom-val" id="zoomVal">100%</span>
+              <button class="zoom-btn" id="btnZoomOut" title="Zoom Out">−</button>
+              <button class="zoom-btn" id="btnZoomReset" title="Reset Zoom">↺</button>
+            </div>
+          </div>
+
+          <!-- Interactive Camera Footprint Mini-Map -->
+          <div class="minimap-card" id="minimapCard">
+            <div class="minimap-header">
+              <span data-i18n="camera_radar">موقعیت دوربین</span>
+              <span class="minimap-deg" id="minimapDeg">45°</span>
+            </div>
+            <svg class="minimap-svg" viewBox="0 0 170 130" fill="none">
+              <!-- Streets -->
+              <path d="M10 105 L118 105 L155 68 L155 15" stroke="rgba(255,255,255,0.14)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M10 105 L118 105 L155 68 L155 15" stroke="rgba(212,180,131,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+              <!-- Corner Building Footprint -->
+              <polygon points="34,30 112,30 128,46 128,84 34,84" fill="rgba(212,180,131,0.18)" stroke="#D4B483" stroke-width="1.5"/>
+              <text x="76" y="61" fill="rgba(245,243,238,0.85)" font-size="9" font-family="Inter, sans-serif" text-anchor="middle" letter-spacing="1.2">MAN 28854</text>
+              <!-- Radar Cone -->
+              <path id="radarCone" d="M138,98 L95,70 L118,52 Z" fill="rgba(212,180,131,0.26)"/>
+              <!-- Clickable Camera Pins -->
+              <g class="cam-pin" data-angle="0" tabindex="0">
+                <circle cx="76" cy="112" r="9" class="pin-ring"/>
+                <circle cx="76" cy="112" r="4.5" class="pin-dot"/>
+                <text x="76" y="127" class="pin-lbl" text-anchor="middle">0°</text>
+              </g>
+              <g class="cam-pin active" data-angle="1" tabindex="0">
+                <circle cx="136" cy="100" r="9" class="pin-ring"/>
+                <circle cx="136" cy="100" r="4.5" class="pin-dot"/>
+                <text x="150" y="106" class="pin-lbl" text-anchor="start">45°</text>
+              </g>
+              <g class="cam-pin" data-angle="2" tabindex="0">
+                <circle cx="152" cy="54" r="9" class="pin-ring"/>
+                <circle cx="152" cy="54" r="4.5" class="pin-dot"/>
+                <text x="152" y="38" class="pin-lbl" text-anchor="middle">90°</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Left / Right Orbit Arrows -->
+          <button class="nav-arrow nav-prev" id="orbitPrev" aria-label="Previous angle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="nav-arrow nav-next" id="orbitNext" aria-label="Next angle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <!-- Hotspot Detail Popover -->
+          <div class="hotspot-popover hidden" id="hotspotPopover">
+            <button class="popover-close" id="popoverClose">×</button>
+            <div class="popover-kicker" id="popoverKicker">ARCHITECTURAL DETAIL</div>
+            <h3 class="popover-title" id="popoverTitle"></h3>
+            <p class="popover-body" id="popoverBody"></p>
+          </div>
+        </div>
+
+        <!-- Bottom Filmstrip Dock -->
+        <div class="filmstrip-dock">
+          <div class="filmstrip-track" id="orbitFilmstrip"></div>
+        </div>
+      </section>
+
+      <!-- MODE 2: DAY / NIGHT COMPARISON SLIDER -->
+      <section class="view-panel" id="panel-daynight">
+        <div class="compare-stage">
+          <div class="curtain-box" id="dnCurtain">
+            <img class="curtain-img curtain-base" src="assets/final-07.jpg" alt="Night View" draggable="false" />
+            <div class="curtain-overlay" id="dnOverlay">
+              <img class="curtain-img" src="assets/final-02.jpg" alt="Day View" draggable="false" />
+            </div>
+            <div class="curtain-divider" id="dnDivider">
+              <div class="curtain-knob">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+              </div>
+            </div>
+            <span class="curtain-label label-left" data-i18n="dn_day_label">نمای روز — نور طبیعی</span>
+            <span class="curtain-label label-right" data-i18n="dn_night_label">نمای شب — نورپردازی معماری</span>
+          </div>
+
+          <div class="curtain-toolbar">
+            <button class="toolbar-btn" data-dn-pos="100" data-i18n="dn_only_day">فقط روز</button>
+            <button class="toolbar-btn active" data-dn-pos="50" data-i18n="dn_split">۵۰ / ۵۰</button>
+            <button class="toolbar-btn" data-dn-pos="0" data-i18n="dn_only_night">فقط شب</button>
+            <button class="toolbar-btn accent" id="btnDnSweep" data-i18n="dn_sweep">پخش انیمیشن نورپردازی</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 3: ALTERNATIVES COMPARISON STUDIO -->
+      <section class="view-panel" id="panel-alternatives">
+        <div class="alt-layout">
+          <!-- Top Control Strip -->
+          <div class="alt-header">
+            <div class="alt-filters" id="altFilters">
+              <button class="filter-chip active" data-cat="all" data-i18n="cat_all">همه طرح‌ها (17)</button>
+              <button class="filter-chip" data-cat="final" data-i18n="cat_final">نهایی (Final)</button>
+              <button class="filter-chip" data-cat="alt1" data-i18n="cat_alt1">آلترناتیو ۰۱ — مدرن</button>
+              <button class="filter-chip" data-cat="alt2" data-i18n="cat_alt2">آلترناتیو ۰۲ — کلاسیک</button>
+              <button class="filter-chip" data-cat="alt3" data-i18n="cat_alt3">آلترناتیو ۰۳ — متریال همکف</button>
+            </div>
+            <div class="alt-view-switch">
+              <button class="subtab-btn active" data-altview="slider" data-i18n="alt_mode_slider">اسلایدر مقایسه دقیق</button>
+              <button class="subtab-btn" data-altview="grid" data-i18n="alt_mode_grid">گالری کامل طرح‌ها</button>
+            </div>
+          </div>
+
+          <!-- Sub-view A: Split Slider -->
+          <div class="alt-slider-workspace active" id="altSliderWorkspace">
+            <div class="alt-compare-main">
+              <div class="curtain-box" id="altCurtain">
+                <img class="curtain-img curtain-base" id="altImgRight" src="assets/final-02.jpg" alt="Right comparison" draggable="false" />
+                <div class="curtain-overlay" id="altOverlay">
+                  <img class="curtain-img" id="altImgLeft" src="assets/alt1-01.jpg" alt="Left comparison" draggable="false" />
+                </div>
+                <div class="curtain-divider" id="altDivider">
+                  <div class="curtain-knob">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+                  </div>
+                </div>
+                <div class="curtain-label label-left" id="altLabelLeft">آلترناتیو ۰۱ — سنگ تیره و ترمووود</div>
+                <div class="curtain-label label-right" id="altLabelRight">طرح نهایی مصوب — نئوکلاسیک کرم</div>
+              </div>
+
+              <!-- Side Slot Selector Bar -->
+              <div class="slot-switcher">
+                <div class="slot-info">
+                  <button class="slot-btn active" id="btnPickLeft">
+                    <span class="slot-dot left"></span>
+                    <span data-i18n="pick_left">انتخاب سمت چپ:</span>
+                    <strong id="slotLeftName">آلترناتیو ۰۱ — مدرن سنگ و چوب</strong>
+                  </button>
+                  <button class="slot-swap" id="btnSwapSides" title="Swap Left & Right">⇄</button>
+                  <button class="slot-btn" id="btnPickRight">
+                    <span class="slot-dot right"></span>
+                    <span data-i18n="pick_right">انتخاب سمت راست:</span>
+                    <strong id="slotRightName">طرح نهایی (روز)</strong>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selector Strip -->
+            <div class="alt-selector-rail" id="altSelectorRail"></div>
+          </div>
+
+          <!-- Sub-view B: Gallery Grid -->
+          <div class="alt-grid-workspace" id="altGridWorkspace">
+            <div class="alt-grid" id="altGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 4: NORMAL FLOOR PLAN -->
+      <section class="view-panel" id="panel-floorplan">
+        <div class="plan-layout">
+          <div class="plan-viewport" id="planViewport">
+            <div class="plan-canvas" id="planCanvas">
+              <img id="planImg" src="assets/floor-plan.jpg" alt="Normal Kat Plani" draggable="false" />
+            </div>
+            <div class="zoom-bar plan-zoom">
+              <button class="zoom-btn" id="planZoomIn">+</button>
+              <span class="zoom-val" id="planZoomVal">100%</span>
+              <button class="zoom-btn" id="planZoomOut">−</button>
+              <button class="zoom-btn" id="planZoomReset">↺</button>
+            </div>
+          </div>
+
+          <aside class="plan-sidebar">
+            <div class="plan-kicker">NORMAL KAT PLANI</div>
+            <h2 class="plan-heading" data-i18n="plan_title">پلان طبقه نرمال (تیپ)</h2>
+            <p class="plan-intro" data-i18n="plan_intro">چیدمان معماری ۴ واحد مستقل در هر طبقه به همراه راهروی مرکزی، آسانسور ۱۰ نفره و بالکن‌های اختصاصی.</p>
+
+            <div class="plan-metrics">
+              <div class="metric-box">
+                <span class="metric-val">4</span>
+                <span class="metric-lbl" data-i18n="plan_units">واحد در طبقه</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">16.30 m²</span>
+                <span class="metric-lbl" data-i18n="plan_hall">راهروی طبقه</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">10</span>
+                <span class="metric-lbl" data-i18n="plan_elev">ظرفیت آسانسور</span>
+              </div>
+            </div>
+
+            <div class="plan-unit-list">
+              <div class="unit-card">
+                <div class="unit-title" data-i18n="u1_title">واحد ۰۱ (بالا چپ — ۱+۱)</div>
+                <div class="unit-specs" data-i18n="u1_specs">سالن و آشپزخانه ۱۹.۷۰ m² • اتاق خواب ۹.۰۰ m² • بالکن ۳.۲۰ m² • سرویس ۴.۲۰ m²</div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-title" data-i18n="u2_title">واحد ۰۲ (پایین چپ — ۱+۱)</div>
+                <div class="unit-specs" data-i18n="u2_specs">سالن و آشپزخانه ۱۵.۸۰ m² • اتاق خواب ۹.۱۰ m² • بالکن ۰.۷۵ m² • سرویس ۴.۲۰ m²</div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-title" data-i18n="u3_title">واحد ۰۳ (پایین وسط — ۱+۱)</div>
+                <div class="unit-specs" data-i18n="u3_specs">سالن و آشپزخانه ۱۵.۳۰ m² • اتاق خواب ۹.۰۰ m² • بالکن ۱.۲۰ m² • سرویس ۴.۲۰ m²</div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-title" data-i18n="u4_title">واحد ۰۴ (کنج راست — ۲+۱)</div>
+                <div class="unit-specs" data-i18n="u4_specs">سالن ۱۵.۵۰ m² • دو خواب ۹.۲۰ و ۹.۰۰ m² • ورودی ۵.۰۰ m² • حمام ۳.۰۰ m² • بالکن ۲.۰۰ m²</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox hidden" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
